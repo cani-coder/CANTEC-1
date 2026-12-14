@@ -263,3 +263,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </main>
 
 <footer><div class="wrap"><span>© 2026 CANTEC. All rights reserved.</span><sp
+ <script>
+var WA="256700117353";
+var nl=document.getElementById("nl"),mb=document.getElementById("mb");
+mb.onclick=function(){var o=nl.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+nl.onclick=function(e){if(e.target.tagName==="A"){nl.classList.remove("open");mb.setAttribute("aria-expanded","false")}};
+document.getElementById("f").onsubmit=function(e){
+ e.preventDefault();var d=new FormData(e.target);
+ var t="Hello CANTEC. I’m "+d.get("n")+" ("+d.get("c")+"). Package: "+d.get("p")+". "+d.get("m");
+ document.getElementById("note").textContent="Thank you, "+d.get("n")+". Opening WhatsApp to send your enquiry.";
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");
+};
+var log=document.getElementById("log"),qr=document.getElementById("qr"),state=null,lead={};
+function say(t,c){var d=document.createElement("div");d.className="m "+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function opts(a){qr.innerHTML="";a.forEach(function(o){var b=document.createElement("button");b.textContent=o;b.onclick=function(){pick(o)};qr.appendChild(b)})}
+var main=["View menu","Opening hours","Book a table","Location"];
+function bot(t,o,delay){opts([]);setTimeout(function(){say(t,"bot");opts(o||main)},delay||500)}
+function pick(o){
+ say(o,"me");
+ if(state==="size"){lead.size=o;state=null;bot("Booked, "+lead.name+"! Table for "+lead.size+" is reserved. Mama Sharon’s team has your details and will confirm shortly. Anything else?");return}
+ if(o==="View menu")bot("Today’s favourites:\n• Rice and chicken combo\n• Vegetable stew with rice\n• Family sharing platter\n• Fresh juice and soft drinks\n\nFamily-friendly portions at honest prices.");
+ else if(o==="Opening hours")bot("We’re open every day from 8:00 to 21:00. Sunday lunch is our busiest time, so booking ahead is a good idea.");
+ else if(o==="Location")bot("You’ll find us in the heart of town, with easy parking nearby. Tell us when you’re coming and we’ll have a table ready.");
+ else if(o==="Book a table"){state="name";opts([]);setTimeout(function(){say("Happy to help. What’s your name?","bot");qr.innerHTML="";var i=document.createElement("input");i.placeholder="Type your name and press Enter";i.setAttribute("aria-label","Your name");i.onkeydown=function(e){if(e.key==="Enter"&&i.value.trim()){var v=i.value.trim();lead.name=v;say(v,"me");state="size";bot("Thanks, "+v+". How many guests?",["2 guests","4 guests","6 guests","8+ guests"])}};qr.appendChild(i);i.focus({preventScroll:true})},500)}
+}
+say("Hello! Welcome to Mama Sharon’s Kitchen. How can I help you today?","bot");opts(main);
+</script>
+</body>
+</html>
