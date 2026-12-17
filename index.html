@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+ <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
 <meta charset="utf-8">
 <title>CANTEC | AI Customer Communication & Business Automation</title>
 <meta name="claude:search" content="Marketing website for CANTEC, a technology company that builds AI-powered WhatsApp chatbots and customer communication automation for businesses. Includes services, a three-step process, a working demo chatbot for a restaurant, pricing packages and a contact form. Dark cinematic black and red design.">
